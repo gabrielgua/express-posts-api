@@ -5,8 +5,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: posts
-    ports: 
-      - "3306:3306"
+    ports:
+      - '3306:3306'
     volumes:
       - database-data:/var/lib/mysql
 

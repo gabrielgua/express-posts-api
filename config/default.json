@@ -1,6 +1,6 @@
 {
-    "server": {
-        "port": 3100,
-        "host": "localhost"
-    }
+  "server": {
+    "port": 3100,
+    "host": "localhost"
+  }
 }
