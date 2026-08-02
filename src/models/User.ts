@@ -1,51 +1,68 @@
-import { DataTypes, Model } from 'sequelize'
-import sequelize from '../database/sequelize'
+import {
+  DataTypes,
+  type CreationOptional,
+  type InferAttributes,
+  type InferCreationAttributes,
+  type NonAttribute
+} from 'sequelize'
+import {
+  AllowNull,
+  Column,
+  CreatedAt,
+  Default,
+  HasOne,
+  IsEmail,
+  IsUUID,
+  Length,
+  Model,
+  PrimaryKey,
+  Table,
+  Unique,
+  UpdatedAt
+} from 'sequelize-typescript'
+import { Profile } from './Profile'
 
-export class User extends Model {
-  declare id: string
-  declare email: string
-  declare password: string
-  declare created_at: Date
-  declare updated_at: Date
-  declare is_active: boolean
-}
+@Table({
+  tableName: 'users',
+  modelName: 'User',
+  timestamps: true
+})
+export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
+  @IsUUID(4)
+  @PrimaryKey
+  @Default(DataTypes.UUIDV4)
+  @Column(DataTypes.UUID)
+  declare id: CreationOptional<string>
 
-User.init(
-  {
-    id: {
-      type: DataTypes.UUID,
-      defaultValue: DataTypes.UUIDV4,
-      primaryKey: true
-    },
-    email: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      unique: true
-    },
-    password: {
-      type: DataTypes.STRING,
-      allowNull: false
-    },
-    created_at: {
-      type: DataTypes.DATE,
-      allowNull: false,
-      defaultValue: DataTypes.NOW
-    },
-    updated_at: {
-      type: DataTypes.DATE,
-      allowNull: false,
-      defaultValue: DataTypes.NOW
-    },
-    is_active: {
-      type: DataTypes.BOOLEAN,
-      allowNull: false,
-      defaultValue: true
-    }
-  },
-  {
-    sequelize,
-    modelName: 'User',
-    tableName: 'users',
-    timestamps: true
+  @Unique
+  @IsEmail
+  @AllowNull(false)
+  @Column(DataTypes.STRING)
+  get email(): string {
+    return this.getDataValue('email')
   }
-)
+
+  set email(value: string) {
+    this.setDataValue('email', value ? value.toLowerCase() : value)
+  }
+
+  @AllowNull(false)
+  @Column(DataTypes.STRING)
+  @Length({ min: 8, max: 255 })
+  declare password: string
+
+  @Default(true)
+  @Column(DataTypes.BOOLEAN)
+  declare is_active: CreationOptional<boolean>
+
+  @CreatedAt
+  @Column(DataTypes.DATE)
+  declare created_at: CreationOptional<Date>
+
+  @UpdatedAt
+  @Column(DataTypes.DATE)
+  declare updated_at: CreationOptional<Date>
+
+  @HasOne(() => Profile, { foreignKey: 'user_id', onDelete: 'CASCADE' })
+  declare profile?: NonAttribute<Profile>
+}

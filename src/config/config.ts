@@ -1,4 +1,5 @@
 import config from 'config'
+import type { Dialect } from 'sequelize'
 
 interface Config {
   server: {
@@ -6,6 +7,7 @@ interface Config {
     host: string
   }
   database: {
+    dialect: Dialect
     host: string
     port: number
     username: string
@@ -21,6 +23,7 @@ export const getConfig = (): Config => {
       host: config.get<string>('server.host')
     },
     database: {
+      dialect: config.get<Dialect>('database.dialect'),
       host: config.get<string>('database.host'),
       port: config.get<number>('database.port'),
       username: config.get<string>('database.username'),
