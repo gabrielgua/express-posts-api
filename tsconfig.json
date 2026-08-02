@@ -8,5 +8,11 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": ["src/**/*"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "src/database/umzug.ts",
+    "src/database/migrations/**/*"
+  ]
 }
