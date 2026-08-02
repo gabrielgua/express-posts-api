@@ -1,8 +1,7 @@
-import express from 'express'
-import type { Express } from 'express'
+import 'source-map-support/register'
 import { getConfig } from './config/config'
+import app from './server'
 
-const app: Express = express()
 const { port, host } = getConfig().server
 
 app.listen(port, host, (): void => {

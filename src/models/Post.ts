@@ -17,10 +17,15 @@ import {
   Length,
   Model,
   PrimaryKey,
+  Table,
   UpdatedAt
 } from 'sequelize-typescript'
 import { Profile } from './Profile'
 
+@Table({
+  tableName: 'posts',
+  modelName: 'Post'
+})
 export class Post extends Model<InferAttributes<Post>, InferCreationAttributes<Post>> {
   @IsUUID(4)
   @PrimaryKey
@@ -42,7 +47,7 @@ export class Post extends Model<InferAttributes<Post>, InferCreationAttributes<P
   declare content: string
 
   @AllowNull(false)
-  @Default(false)
+  @Default(true)
   @Column(DataTypes.BOOLEAN)
   declare is_published: CreationOptional<boolean>
 
